@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import jobs as parameters
 from ccai.gitlab.rest.clients.responses import jobs as responses
 
@@ -13,20 +14,18 @@ class JobsApiGroup(RestApiGroup):
         Operations related to CI Jobs
     """
 
-    def getsinglejob(self, params: Optional[parameters.JobsGetsinglejobParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.JobsGetsinglejobResponse:
+    def getsinglejob(self, params: parameters.JobsGetsinglejobParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.JobsGetsinglejobResponse:
         """
             Get a single job by ID
         """
-        if params is None:
-            params = parameters.JobsGetsinglejobParams()
-        call_leaf = "/projects/{id}/jobs/{job_id}"
+        call_leaf = "/api/v4/projects/{id}/jobs/{job_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -40,20 +39,18 @@ class JobsApiGroup(RestApiGroup):
         result = responses.JobsGetsinglejobResponse(resp)
         return result
 
-    def listprojectjobs(self, params: Optional[parameters.JobsListprojectjobsParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.JobsListprojectjobsResponse:
+    def listprojectjobs(self, params: parameters.JobsListprojectjobsParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.JobsListprojectjobsResponse:
         """
             List jobs for a project
         """
-        if params is None:
-            params = parameters.JobsListprojectjobsParams()
-        call_leaf = "/projects/{id}/jobs"
+        call_leaf = "/api/v4/projects/{id}/jobs"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -67,20 +64,18 @@ class JobsApiGroup(RestApiGroup):
         result = responses.JobsListprojectjobsResponse(resp)
         return result
 
-    def triggermanualjob(self, params: Optional[parameters.JobsTriggermanualjobParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.JobsTriggermanualjobResponse:
+    def triggermanualjob(self, params: parameters.JobsTriggermanualjobParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.JobsTriggermanualjobResponse:
         """
             Run a manual job
         """
-        if params is None:
-            params = parameters.JobsTriggermanualjobParams()
-        call_leaf = "/projects/{id}/jobs/{job_id}/play"
+        call_leaf = "/api/v4/projects/{id}/jobs/{job_id}/play"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",

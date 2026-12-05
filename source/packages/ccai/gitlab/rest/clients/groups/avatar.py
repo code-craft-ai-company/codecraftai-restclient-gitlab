@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import avatar as parameters
 from ccai.gitlab.rest.clients.responses import avatar as responses
 
@@ -13,20 +14,18 @@ class AvatarApiGroup(RestApiGroup):
         Operations about avatars
     """
 
-    def getapiv4avatar(self, params: Optional[parameters.AvatarGetapiv4avatarParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AvatarGetapiv4avatarResponse:
+    def getapiv4avatar(self, params: parameters.AvatarGetapiv4avatarParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AvatarGetapiv4avatarResponse:
         """
             Return avatar url for a user
         """
-        if params is None:
-            params = parameters.AvatarGetapiv4avatarParams()
-        call_leaf = "/avatar"
+        call_leaf = "/api/v4/avatar"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",

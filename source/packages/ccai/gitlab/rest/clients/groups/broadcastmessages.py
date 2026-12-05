@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import broadcastmessages as parameters
 from ccai.gitlab.rest.clients.responses import broadcastmessages as responses
 
@@ -13,20 +14,18 @@ class BroadcastMessagesApiGroup(RestApiGroup):
         Operations about broadcast_messages
     """
 
-    def deleteapiv4broadcastmessagesid(self, params: Optional[parameters.BroadcastMessagesDeleteapiv4broadcastmessagesidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BroadcastMessagesDeleteapiv4broadcastmessagesidResponse:
+    def deleteapiv4broadcastmessagesid(self, params: parameters.BroadcastMessagesDeleteapiv4broadcastmessagesidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BroadcastMessagesDeleteapiv4broadcastmessagesidResponse:
         """
             Delete a broadcast message
         """
-        if params is None:
-            params = parameters.BroadcastMessagesDeleteapiv4broadcastmessagesidParams()
-        call_leaf = "/broadcast_messages/{id}"
+        call_leaf = "/api/v4/broadcast_messages/{id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -46,14 +45,14 @@ class BroadcastMessagesApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.BroadcastMessagesGetapiv4broadcastmessagesParams()
-        call_leaf = "/broadcast_messages"
+        call_leaf = "/api/v4/broadcast_messages"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -67,20 +66,18 @@ class BroadcastMessagesApiGroup(RestApiGroup):
         result = responses.BroadcastMessagesGetapiv4broadcastmessagesResponse(resp)
         return result
 
-    def getapiv4broadcastmessagesid(self, params: Optional[parameters.BroadcastMessagesGetapiv4broadcastmessagesidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BroadcastMessagesGetapiv4broadcastmessagesidResponse:
+    def getapiv4broadcastmessagesid(self, params: parameters.BroadcastMessagesGetapiv4broadcastmessagesidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BroadcastMessagesGetapiv4broadcastmessagesidResponse:
         """
             Get a specific broadcast message
         """
-        if params is None:
-            params = parameters.BroadcastMessagesGetapiv4broadcastmessagesidParams()
-        call_leaf = "/broadcast_messages/{id}"
+        call_leaf = "/api/v4/broadcast_messages/{id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -100,14 +97,14 @@ class BroadcastMessagesApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.BroadcastMessagesPostapiv4broadcastmessagesParams()
-        call_leaf = "/broadcast_messages"
+        call_leaf = "/api/v4/broadcast_messages"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [201]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [201]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -121,20 +118,18 @@ class BroadcastMessagesApiGroup(RestApiGroup):
         result = responses.BroadcastMessagesPostapiv4broadcastmessagesResponse(resp)
         return result
 
-    def putapiv4broadcastmessagesid(self, params: Optional[parameters.BroadcastMessagesPutapiv4broadcastmessagesidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BroadcastMessagesPutapiv4broadcastmessagesidResponse:
+    def putapiv4broadcastmessagesid(self, params: parameters.BroadcastMessagesPutapiv4broadcastmessagesidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BroadcastMessagesPutapiv4broadcastmessagesidResponse:
         """
             Update a broadcast message
         """
-        if params is None:
-            params = parameters.BroadcastMessagesPutapiv4broadcastmessagesidParams()
-        call_leaf = "/broadcast_messages/{id}"
+        call_leaf = "/api/v4/broadcast_messages/{id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

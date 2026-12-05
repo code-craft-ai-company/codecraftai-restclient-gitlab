@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import admin as parameters
 from ccai.gitlab.rest.clients.responses import admin as responses
 
@@ -13,20 +14,18 @@ class AdminApiGroup(RestApiGroup):
         Operations about admins
     """
 
-    def getapiv4admindatabasesdatabasenamedictionarytablestablename(self, params: Optional[parameters.AdminGetapiv4admindatabasesdatabasenamedictionarytablestablenameParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AdminGetapiv4admindatabasesdatabasenamedictionarytablestablenameResponse:
+    def getapiv4admindatabasesdatabasenamedictionarytablestablename(self, params: parameters.AdminGetapiv4admindatabasesdatabasenamedictionarytablestablenameParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AdminGetapiv4admindatabasesdatabasenamedictionarytablestablenameResponse:
         """
             Retrieve dictionary details
         """
-        if params is None:
-            params = parameters.AdminGetapiv4admindatabasesdatabasenamedictionarytablestablenameParams()
-        call_leaf = "/admin/databases/{database_name}/dictionary/tables/{table_name}"
+        call_leaf = "/api/v4/admin/databases/{database_name}/dictionary/tables/{table_name}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",

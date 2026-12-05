@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import application as parameters
 from ccai.gitlab.rest.clients.responses import application as responses
 
@@ -19,14 +20,14 @@ class ApplicationApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.ApplicationGetapiv4applicationappearanceParams()
-        call_leaf = "/application/appearance"
+        call_leaf = "/api/v4/application/appearance"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -46,14 +47,14 @@ class ApplicationApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.ApplicationPutapiv4applicationappearanceParams()
-        call_leaf = "/application/appearance"
+        call_leaf = "/api/v4/application/appearance"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

@@ -55,7 +55,7 @@ def test_badges_get_project_badge_hits_get_projects_id_badges_badge_id() -> None
 def test_badges_add_project_badge_posts_body_fields() -> None:
     """
         ``postapiv4projectsidbadges(id, body)`` hits ``POST /projects/{id}/badges``
-        sending the body fields as form data and accepts a 201.
+        sending the body fields as JSON and accepts a 201.
     """
     body = {"link_url": "https://ci.example/%{project_path}", "image_url": "https://ci.example/badge.svg", "name": "ci"}
     session = FakeSession([(201, {"id": 3, "name": "ci"}, None)])
@@ -65,7 +65,7 @@ def test_badges_add_project_badge_posts_body_fields() -> None:
     result = client.badges.postapiv4projectsidbadges(params)
 
     assert_call_path(session.last_call, "POST", "/projects/{id}/badges", id="42")
-    assert session.last_call.form == body
+    assert session.last_call.json == body
     assert result.ok is True
     assert result.data["id"] == 3
 

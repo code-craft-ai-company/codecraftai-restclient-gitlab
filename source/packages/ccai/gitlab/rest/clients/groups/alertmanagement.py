@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import alertmanagement as parameters
 from ccai.gitlab.rest.clients.responses import alertmanagement as responses
 
@@ -13,20 +14,18 @@ class AlertManagementApiGroup(RestApiGroup):
         Operations about alert_managements
     """
 
-    def deleteapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageid(self, params: Optional[parameters.AlertManagementDeleteapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementDeleteapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidResponse:
+    def deleteapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageid(self, params: parameters.AlertManagementDeleteapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementDeleteapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidResponse:
         """
             Remove a metric image for an alert
         """
-        if params is None:
-            params = parameters.AlertManagementDeleteapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidParams()
-        call_leaf = "/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/{metric_image_id}"
+        call_leaf = "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/{metric_image_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -40,20 +39,18 @@ class AlertManagementApiGroup(RestApiGroup):
         result = responses.AlertManagementDeleteapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidResponse(resp)
         return result
 
-    def getapiv4projectsidalertmanagementalertsalertiidmetricimages(self, params: Optional[parameters.AlertManagementGetapiv4projectsidalertmanagementalertsalertiidmetricimagesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementGetapiv4projectsidalertmanagementalertsalertiidmetricimagesResponse:
+    def getapiv4projectsidalertmanagementalertsalertiidmetricimages(self, params: parameters.AlertManagementGetapiv4projectsidalertmanagementalertsalertiidmetricimagesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementGetapiv4projectsidalertmanagementalertsalertiidmetricimagesResponse:
         """
             Metric Images for alert
         """
-        if params is None:
-            params = parameters.AlertManagementGetapiv4projectsidalertmanagementalertsalertiidmetricimagesParams()
-        call_leaf = "/projects/{id}/alert_management_alerts/{alert_iid}/metric_images"
+        call_leaf = "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -67,20 +64,18 @@ class AlertManagementApiGroup(RestApiGroup):
         result = responses.AlertManagementGetapiv4projectsidalertmanagementalertsalertiidmetricimagesResponse(resp)
         return result
 
-    def postapiv4projectsidalertmanagementalertsalertiidmetricimages(self, params: Optional[parameters.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesResponse:
+    def postapiv4projectsidalertmanagementalertsalertiidmetricimages(self, params: parameters.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesResponse:
         """
             Upload a metric image for an alert
         """
-        if params is None:
-            params = parameters.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesParams()
-        call_leaf = "/projects/{id}/alert_management_alerts/{alert_iid}/metric_images"
+        call_leaf = "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -94,20 +89,18 @@ class AlertManagementApiGroup(RestApiGroup):
         result = responses.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesResponse(resp)
         return result
 
-    def postapiv4projectsidalertmanagementalertsalertiidmetricimagesauthorize(self, params: Optional[parameters.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesauthorizeParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesauthorizeResponse:
+    def postapiv4projectsidalertmanagementalertsalertiidmetricimagesauthorize(self, params: parameters.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesauthorizeParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesauthorizeResponse:
         """
             Workhorse authorize metric image file upload
         """
-        if params is None:
-            params = parameters.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesauthorizeParams()
-        call_leaf = "/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/authorize"
+        call_leaf = "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/authorize"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -121,20 +114,18 @@ class AlertManagementApiGroup(RestApiGroup):
         result = responses.AlertManagementPostapiv4projectsidalertmanagementalertsalertiidmetricimagesauthorizeResponse(resp)
         return result
 
-    def putapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageid(self, params: Optional[parameters.AlertManagementPutapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementPutapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidResponse:
+    def putapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageid(self, params: parameters.AlertManagementPutapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AlertManagementPutapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidResponse:
         """
             Update a metric image for an alert
         """
-        if params is None:
-            params = parameters.AlertManagementPutapiv4projectsidalertmanagementalertsalertiidmetricimagesmetricimageidParams()
-        call_leaf = "/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/{metric_image_id}"
+        call_leaf = "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/{metric_image_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

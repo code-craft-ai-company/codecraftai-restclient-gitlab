@@ -9,8 +9,14 @@ The AutoMojo GitLab package provides a comprehensive, auto-generated REST client
 ### Core Components
 
 #### 1. RestClientBase (`restclientbase.py`)
-The foundation class that provides:
-- **Authentication Management**: Handles Basic authentication with automatic retry on credential timeout
+A thin GitLab layer over the shared `ccai.restclient.base.restclientbase.RestClientBase` from
+`codecraftai-restclient-base` (the GitLab package no longer carries its own copy of the base; D14).
+The call patterns, aspects handling, TLS verification, JSON request bodies and re-authentication come
+from the shared base. The GitLab layer adds token authentication (`ApiTokenCredential` /
+`PersonalApiTokenCredential` in the `PRIVATE-TOKEN` header, no login request), the `format_path`
+helper used by the generated groups, and keeps the original constructor and `perform_call` signatures.
+It provides:
+- **Authentication Management**: Token authentication, or Basic authentication for other credentials, with automatic retry on credential timeout
 - **Session Management**: Manages HTTP sessions with configurable SSL verification
 - **Aspect-Driven Execution**: Supports multiple execution patterns through the AspectsRest system
 - **Error Handling**: Comprehensive HTTP error handling with detailed error messages
@@ -21,7 +27,8 @@ The foundation class that provides:
 - SSL certificate verification control for test environments
 - Automatic re-authentication on credential failures
 
-#### 2. AspectsRest (`aspectsrest.py`)
+#### 2. AspectsRest (`ccai.restclient.base.aspectsrest`)
+`ccai.gitlab.rest.aspectsrest` (and `ccai.gitlab.rest.itemsresult`) are deprecated re-exports of the shared modules.
 A configuration system that controls REST call behavior:
 - **Action Patterns**: Defines how calls are executed (single, retry, polling)
 - **Timeout Configuration**: Connection, completion, and inactivity timeouts
@@ -125,9 +132,9 @@ Generic container for paginated results:
 ## Key Features
 
 ### Authentication & Security
-- Basic authentication with base64 encoding
+- Token authentication (`PRIVATE-TOKEN` header) for API token credentials; Basic authentication with base64 encoding otherwise
 - Automatic credential refresh on timeout
-- Configurable SSL certificate verification
+- TLS certificate verification on by default; `verify_certificate=False` opt-out for lab instances
 - Session reuse for performance
 
 ### Error Handling

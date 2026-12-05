@@ -2,28 +2,27 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import pipelinecomposition as parameters
 from ccai.gitlab.rest.clients.responses import pipelinecomposition as responses
 
 
 class PipelineCompositionApiGroup(RestApiGroup):
 
-    def deleteapiv4admincivariableskey(self, params: Optional[parameters.PipelineCompositionDeleteapiv4admincivariableskeyParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.PipelineCompositionDeleteapiv4admincivariableskeyResponse:
+    def deleteapiv4admincivariableskey(self, params: parameters.PipelineCompositionDeleteapiv4admincivariableskeyParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.PipelineCompositionDeleteapiv4admincivariableskeyResponse:
         """
             Delete an existing instance-level variable
         """
-        if params is None:
-            params = parameters.PipelineCompositionDeleteapiv4admincivariableskeyParams()
-        call_leaf = "/admin/ci/variables/{key}"
+        call_leaf = "/api/v4/admin/ci/variables/{key}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -43,14 +42,14 @@ class PipelineCompositionApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.PipelineCompositionGetapiv4admincivariablesParams()
-        call_leaf = "/admin/ci/variables"
+        call_leaf = "/api/v4/admin/ci/variables"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -64,20 +63,18 @@ class PipelineCompositionApiGroup(RestApiGroup):
         result = responses.PipelineCompositionGetapiv4admincivariablesResponse(resp)
         return result
 
-    def getapiv4admincivariableskey(self, params: Optional[parameters.PipelineCompositionGetapiv4admincivariableskeyParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.PipelineCompositionGetapiv4admincivariableskeyResponse:
+    def getapiv4admincivariableskey(self, params: parameters.PipelineCompositionGetapiv4admincivariableskeyParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.PipelineCompositionGetapiv4admincivariableskeyResponse:
         """
             Get the details of a specific instance-level variable
         """
-        if params is None:
-            params = parameters.PipelineCompositionGetapiv4admincivariableskeyParams()
-        call_leaf = "/admin/ci/variables/{key}"
+        call_leaf = "/api/v4/admin/ci/variables/{key}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -97,14 +94,14 @@ class PipelineCompositionApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.PipelineCompositionPostapiv4admincivariablesParams()
-        call_leaf = "/admin/ci/variables"
+        call_leaf = "/api/v4/admin/ci/variables"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [201]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [201]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -118,20 +115,18 @@ class PipelineCompositionApiGroup(RestApiGroup):
         result = responses.PipelineCompositionPostapiv4admincivariablesResponse(resp)
         return result
 
-    def putapiv4admincivariableskey(self, params: Optional[parameters.PipelineCompositionPutapiv4admincivariableskeyParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.PipelineCompositionPutapiv4admincivariableskeyResponse:
+    def putapiv4admincivariableskey(self, params: parameters.PipelineCompositionPutapiv4admincivariableskeyParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.PipelineCompositionPutapiv4admincivariableskeyResponse:
         """
             Update an instance-level variable
         """
-        if params is None:
-            params = parameters.PipelineCompositionPutapiv4admincivariableskeyParams()
-        call_leaf = "/admin/ci/variables/{key}"
+        call_leaf = "/api/v4/admin/ci/variables/{key}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

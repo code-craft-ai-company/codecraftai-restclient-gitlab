@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import badges as parameters
 from ccai.gitlab.rest.clients.responses import badges as responses
 
@@ -13,20 +14,18 @@ class BadgesApiGroup(RestApiGroup):
         Operations about badges
     """
 
-    def deleteapiv4groupsidbadgesbadgeid(self, params: Optional[parameters.BadgesDeleteapiv4groupsidbadgesbadgeidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesDeleteapiv4groupsidbadgesbadgeidResponse:
+    def deleteapiv4groupsidbadgesbadgeid(self, params: parameters.BadgesDeleteapiv4groupsidbadgesbadgeidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesDeleteapiv4groupsidbadgesbadgeidResponse:
         """
             Removes a badge from the group.
         """
-        if params is None:
-            params = parameters.BadgesDeleteapiv4groupsidbadgesbadgeidParams()
-        call_leaf = "/groups/{id}/badges/{badge_id}"
+        call_leaf = "/api/v4/groups/{id}/badges/{badge_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -40,20 +39,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesDeleteapiv4groupsidbadgesbadgeidResponse(resp)
         return result
 
-    def deleteapiv4projectsidbadgesbadgeid(self, params: Optional[parameters.BadgesDeleteapiv4projectsidbadgesbadgeidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesDeleteapiv4projectsidbadgesbadgeidResponse:
+    def deleteapiv4projectsidbadgesbadgeid(self, params: parameters.BadgesDeleteapiv4projectsidbadgesbadgeidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesDeleteapiv4projectsidbadgesbadgeidResponse:
         """
             Removes a badge from the project.
         """
-        if params is None:
-            params = parameters.BadgesDeleteapiv4projectsidbadgesbadgeidParams()
-        call_leaf = "/projects/{id}/badges/{badge_id}"
+        call_leaf = "/api/v4/projects/{id}/badges/{badge_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -67,20 +64,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesDeleteapiv4projectsidbadgesbadgeidResponse(resp)
         return result
 
-    def getapiv4groupsidbadges(self, params: Optional[parameters.BadgesGetapiv4groupsidbadgesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4groupsidbadgesResponse:
+    def getapiv4groupsidbadges(self, params: parameters.BadgesGetapiv4groupsidbadgesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4groupsidbadgesResponse:
         """
             Gets a list of group badges viewable by the authenticated user.
         """
-        if params is None:
-            params = parameters.BadgesGetapiv4groupsidbadgesParams()
-        call_leaf = "/groups/{id}/badges"
+        call_leaf = "/api/v4/groups/{id}/badges"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -94,20 +89,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesGetapiv4groupsidbadgesResponse(resp)
         return result
 
-    def getapiv4groupsidbadgesbadgeid(self, params: Optional[parameters.BadgesGetapiv4groupsidbadgesbadgeidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4groupsidbadgesbadgeidResponse:
+    def getapiv4groupsidbadgesbadgeid(self, params: parameters.BadgesGetapiv4groupsidbadgesbadgeidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4groupsidbadgesbadgeidResponse:
         """
             Gets a badge of a group.
         """
-        if params is None:
-            params = parameters.BadgesGetapiv4groupsidbadgesbadgeidParams()
-        call_leaf = "/groups/{id}/badges/{badge_id}"
+        call_leaf = "/api/v4/groups/{id}/badges/{badge_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -121,20 +114,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesGetapiv4groupsidbadgesbadgeidResponse(resp)
         return result
 
-    def getapiv4groupsidbadgesrender(self, params: Optional[parameters.BadgesGetapiv4groupsidbadgesrenderParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4groupsidbadgesrenderResponse:
+    def getapiv4groupsidbadgesrender(self, params: parameters.BadgesGetapiv4groupsidbadgesrenderParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4groupsidbadgesrenderResponse:
         """
             Preview a badge from a group.
         """
-        if params is None:
-            params = parameters.BadgesGetapiv4groupsidbadgesrenderParams()
-        call_leaf = "/groups/{id}/badges/render"
+        call_leaf = "/api/v4/groups/{id}/badges/render"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -148,20 +139,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesGetapiv4groupsidbadgesrenderResponse(resp)
         return result
 
-    def getapiv4projectsidbadges(self, params: Optional[parameters.BadgesGetapiv4projectsidbadgesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4projectsidbadgesResponse:
+    def getapiv4projectsidbadges(self, params: parameters.BadgesGetapiv4projectsidbadgesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4projectsidbadgesResponse:
         """
             Gets a list of project badges viewable by the authenticated user.
         """
-        if params is None:
-            params = parameters.BadgesGetapiv4projectsidbadgesParams()
-        call_leaf = "/projects/{id}/badges"
+        call_leaf = "/api/v4/projects/{id}/badges"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -175,20 +164,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesGetapiv4projectsidbadgesResponse(resp)
         return result
 
-    def getapiv4projectsidbadgesbadgeid(self, params: Optional[parameters.BadgesGetapiv4projectsidbadgesbadgeidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4projectsidbadgesbadgeidResponse:
+    def getapiv4projectsidbadgesbadgeid(self, params: parameters.BadgesGetapiv4projectsidbadgesbadgeidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4projectsidbadgesbadgeidResponse:
         """
             Gets a badge of a project.
         """
-        if params is None:
-            params = parameters.BadgesGetapiv4projectsidbadgesbadgeidParams()
-        call_leaf = "/projects/{id}/badges/{badge_id}"
+        call_leaf = "/api/v4/projects/{id}/badges/{badge_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -202,20 +189,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesGetapiv4projectsidbadgesbadgeidResponse(resp)
         return result
 
-    def getapiv4projectsidbadgesrender(self, params: Optional[parameters.BadgesGetapiv4projectsidbadgesrenderParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4projectsidbadgesrenderResponse:
+    def getapiv4projectsidbadgesrender(self, params: parameters.BadgesGetapiv4projectsidbadgesrenderParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesGetapiv4projectsidbadgesrenderResponse:
         """
             Preview a badge from a project.
         """
-        if params is None:
-            params = parameters.BadgesGetapiv4projectsidbadgesrenderParams()
-        call_leaf = "/projects/{id}/badges/render"
+        call_leaf = "/api/v4/projects/{id}/badges/render"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -229,20 +214,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesGetapiv4projectsidbadgesrenderResponse(resp)
         return result
 
-    def postapiv4groupsidbadges(self, params: Optional[parameters.BadgesPostapiv4groupsidbadgesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesPostapiv4groupsidbadgesResponse:
+    def postapiv4groupsidbadges(self, params: parameters.BadgesPostapiv4groupsidbadgesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesPostapiv4groupsidbadgesResponse:
         """
             Adds a badge to a group.
         """
-        if params is None:
-            params = parameters.BadgesPostapiv4groupsidbadgesParams()
-        call_leaf = "/groups/{id}/badges"
+        call_leaf = "/api/v4/groups/{id}/badges"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [201]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [201]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -256,20 +239,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesPostapiv4groupsidbadgesResponse(resp)
         return result
 
-    def postapiv4projectsidbadges(self, params: Optional[parameters.BadgesPostapiv4projectsidbadgesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesPostapiv4projectsidbadgesResponse:
+    def postapiv4projectsidbadges(self, params: parameters.BadgesPostapiv4projectsidbadgesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesPostapiv4projectsidbadgesResponse:
         """
             Adds a badge to a project.
         """
-        if params is None:
-            params = parameters.BadgesPostapiv4projectsidbadgesParams()
-        call_leaf = "/projects/{id}/badges"
+        call_leaf = "/api/v4/projects/{id}/badges"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [201]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [201]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -283,20 +264,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesPostapiv4projectsidbadgesResponse(resp)
         return result
 
-    def putapiv4groupsidbadgesbadgeid(self, params: Optional[parameters.BadgesPutapiv4groupsidbadgesbadgeidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesPutapiv4groupsidbadgesbadgeidResponse:
+    def putapiv4groupsidbadgesbadgeid(self, params: parameters.BadgesPutapiv4groupsidbadgesbadgeidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesPutapiv4groupsidbadgesbadgeidResponse:
         """
             Updates a badge of a group.
         """
-        if params is None:
-            params = parameters.BadgesPutapiv4groupsidbadgesbadgeidParams()
-        call_leaf = "/groups/{id}/badges/{badge_id}"
+        call_leaf = "/api/v4/groups/{id}/badges/{badge_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",
@@ -310,20 +289,18 @@ class BadgesApiGroup(RestApiGroup):
         result = responses.BadgesPutapiv4groupsidbadgesbadgeidResponse(resp)
         return result
 
-    def putapiv4projectsidbadgesbadgeid(self, params: Optional[parameters.BadgesPutapiv4projectsidbadgesbadgeidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesPutapiv4projectsidbadgesbadgeidResponse:
+    def putapiv4projectsidbadgesbadgeid(self, params: parameters.BadgesPutapiv4projectsidbadgesbadgeidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BadgesPutapiv4projectsidbadgesbadgeidResponse:
         """
             Updates a badge of a project.
         """
-        if params is None:
-            params = parameters.BadgesPutapiv4projectsidbadgesbadgeidParams()
-        call_leaf = "/projects/{id}/badges/{badge_id}"
+        call_leaf = "/api/v4/projects/{id}/badges/{badge_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

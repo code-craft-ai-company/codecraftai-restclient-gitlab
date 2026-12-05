@@ -20,7 +20,7 @@ import json
 
 from urllib.parse import parse_qs, quote, urlsplit
 
-from requests import PreparedRequest, Response
+from requests import PreparedRequest, Request, Response, Session
 from requests.structures import CaseInsensitiveDict
 
 
@@ -29,6 +29,13 @@ CannedResponse = Tuple[int, Any, Optional[Dict[str, str]]]
     A canned response is a ``(status, json, headers)`` tuple.  ``json`` is
     serialized as the response body when it is not ``None``; ``headers`` may
     be ``None`` for no headers.
+"""
+
+
+GITLAB_API_BASE_PATH = "/api/v4"
+"""
+    The path every generated GitLab operation is served under (the spec's
+    ``servers`` URL ``https://www.gitlab.com/api/v4``).
 """
 
 
@@ -78,10 +85,29 @@ class RecordedCall:
         return
 
     @property
+    def json(self) -> Any:
+        """
+            The body decoded as JSON.  The client sends ``dict`` and ``list``
+            bodies as ``application/json``.
+
+            :returns: The decoded JSON body, ``None`` when there was no body.
+        """
+
+        decoded = None
+
+        if self.body:
+            raw = self.body
+            if isinstance(raw, bytes):
+                raw = raw.decode("utf-8")
+            decoded = json.loads(raw)
+
+        return decoded
+
+    @property
     def form(self) -> Dict[str, Union[str, List[str]]]:
         """
-            The body decoded as form fields.  The client sends dictionary bodies
-            as ``application/x-www-form-urlencoded`` data.
+            The body decoded as form fields, for a call that sent an
+            ``application/x-www-form-urlencoded`` body.
 
             :returns: A dictionary of the decoded form fields, empty when there was no body.
         """
@@ -146,8 +172,10 @@ class FakeSession:
         success.
 
         The GitLab :class:`RestClientBase` drives a session through
-        :meth:`send` with a prepared request, and :meth:`authenticate` drives a
-        fresh session through :meth:`post`; both are recorded the same way.
+        :meth:`prepare_request` and :meth:`send`, and :meth:`authenticate`
+        drives a fresh session through :meth:`post`; both are recorded the
+        same way.  Like a real session, headers set on :attr:`headers` are
+        merged into every prepared request.
     """
 
     def __init__(self, responses: Sequence[Union[CannedResponse, BaseException]] = ()):
@@ -157,6 +185,7 @@ class FakeSession:
 
         self._responses: List[Union[CannedResponse, BaseException]] = list(responses)
         self.calls: List[RecordedCall] = []
+        self.headers: Dict[str, str] = {}
         self.verify: Any = None
         return
 
@@ -180,6 +209,26 @@ class FakeSession:
             The number of canned responses not yet consumed.
         """
         return len(self._responses)
+
+    def prepare_request(self, request: Request) -> PreparedRequest:
+        """
+            Prepare a request the way :meth:`requests.Session.prepare_request`
+            does for the parts the client uses: the session headers are merged
+            under the request's own headers.
+
+            :param request: The request the client built.
+
+            :returns: The prepared request to pass to :meth:`send`.
+        """
+
+        merged_headers = dict(self.headers)
+        if request.headers:
+            merged_headers.update(request.headers)
+        request.headers = merged_headers
+
+        prepared = request.prepare()
+
+        return prepared
 
     def send(self, request: PreparedRequest, timeout: Any = None, verify: Any = None, **kwargs) -> Response:
         """
@@ -244,6 +293,63 @@ class FakeSession:
         return resp
 
 
+class RecordingSession(Session):
+    """
+        A real :class:`requests.Session` (so session-level headers and
+        ``prepare_request`` behave exactly as in production) whose ``send`` and
+        ``post`` record each request and answer with the next canned response
+        instead of opening a socket.
+
+        Each recorded entry of :attr:`sent` is a dictionary with the ``method``,
+        ``url``, ``headers``, ``body``, ``verify`` and ``timeout`` of the request.
+    """
+
+    def __init__(self, responses: Sequence[Tuple[int, Any]] = ()):
+        """
+            :param responses: ``(status, json)`` tuples to answer with, in order.
+        """
+        super().__init__()
+        self._responses: List[Tuple[int, Any]] = list(responses)
+        self.sent: List[Dict[str, Any]] = []
+        return
+
+    def send(self, request: PreparedRequest, **kwargs) -> Response:
+        """
+            Record a prepared request and answer it with the next canned response.
+        """
+        self.sent.append({"method": request.method, "url": request.url, "headers": dict(request.headers),
+                          "body": request.body, "verify": kwargs.get("verify"), "timeout": kwargs.get("timeout")})
+
+        resp = self._next_response(request.url)
+
+        return resp
+
+    def post(self, url: str, **kwargs) -> Response:
+        """
+            Record a direct ``post`` (as made by a ``Basic`` login) and answer it
+            with the next canned response.
+        """
+        self.sent.append({"method": "POST", "url": url, "headers": dict(kwargs.get("headers") or {}),
+                          "body": kwargs.get("data"), "verify": kwargs.get("verify"), "timeout": kwargs.get("timeout")})
+
+        resp = self._next_response(url)
+
+        return resp
+
+    def _next_response(self, url: str) -> Response:
+        """
+            Pop the next canned ``(status, json)`` entry and build its response.
+        """
+        if len(self._responses) == 0:
+            errmsg = f"RecordingSession has no canned response left for url={url}"
+            raise FakeSessionExhaustedError(errmsg)
+
+        status, payload = self._responses.pop(0)
+        resp = make_response(status, payload, url=url)
+
+        return resp
+
+
 def paged(items: Sequence[Any], page_size: int) -> List[CannedResponse]:
     """
         Build the canned responses for a GitLab-style paged collection.
@@ -288,16 +394,17 @@ def paged(items: Sequence[Any], page_size: int) -> List[CannedResponse]:
 
 def format_expected_path(template: str, **path_values: Any) -> str:
     """
-        Fill a generator path template such as ``/groups/{id}/badges/{badge_id}``
-        with URL-encoded values, the way the client is expected to.
+        Fill a spec path template such as ``/groups/{id}/badges/{badge_id}``
+        with URL-encoded values under :data:`GITLAB_API_BASE_PATH`, the way
+        the generated group methods are expected to.
 
-        :param template: The path template from the generated group method.
+        :param template: The operation's path template from the spec.
         :param path_values: The value for each placeholder.
 
         :returns: The expected request path.
     """
 
-    expected = template
+    expected = GITLAB_API_BASE_PATH + template
     for name, value in path_values.items():
         expected = expected.replace("{" + name + "}", quote(str(value), safe=""))
 
