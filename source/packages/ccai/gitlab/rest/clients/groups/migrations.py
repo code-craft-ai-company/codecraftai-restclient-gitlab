@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import migrations as parameters
 from ccai.gitlab.rest.clients.responses import migrations as responses
 
@@ -13,20 +14,18 @@ class MigrationsApiGroup(RestApiGroup):
         Operations about migrations
     """
 
-    def postapiv4adminmigrationstimestampmark(self, params: Optional[parameters.MigrationsPostapiv4adminmigrationstimestampmarkParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.MigrationsPostapiv4adminmigrationstimestampmarkResponse:
+    def postapiv4adminmigrationstimestampmark(self, params: parameters.MigrationsPostapiv4adminmigrationstimestampmarkParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.MigrationsPostapiv4adminmigrationstimestampmarkResponse:
         """
             Mark the migration as successfully executed
         """
-        if params is None:
-            params = parameters.MigrationsPostapiv4adminmigrationstimestampmarkParams()
-        call_leaf = "/admin/migrations/{timestamp}/mark"
+        call_leaf = "/api/v4/admin/migrations/{timestamp}/mark"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [201]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [201]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",

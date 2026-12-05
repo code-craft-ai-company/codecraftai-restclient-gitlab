@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import applications as parameters
 from ccai.gitlab.rest.clients.responses import applications as responses
 
@@ -13,20 +14,18 @@ class ApplicationsApiGroup(RestApiGroup):
         Operations about applications
     """
 
-    def deleteapiv4applicationsid(self, params: Optional[parameters.ApplicationsDeleteapiv4applicationsidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.ApplicationsDeleteapiv4applicationsidResponse:
+    def deleteapiv4applicationsid(self, params: parameters.ApplicationsDeleteapiv4applicationsidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.ApplicationsDeleteapiv4applicationsidResponse:
         """
             Delete an application
         """
-        if params is None:
-            params = parameters.ApplicationsDeleteapiv4applicationsidParams()
-        call_leaf = "/applications/{id}"
+        call_leaf = "/api/v4/applications/{id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -46,14 +45,14 @@ class ApplicationsApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.ApplicationsGetapiv4applicationsParams()
-        call_leaf = "/applications"
+        call_leaf = "/api/v4/applications"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -73,14 +72,14 @@ class ApplicationsApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.ApplicationsPostapiv4applicationsParams()
-        call_leaf = "/applications"
+        call_leaf = "/api/v4/applications"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",

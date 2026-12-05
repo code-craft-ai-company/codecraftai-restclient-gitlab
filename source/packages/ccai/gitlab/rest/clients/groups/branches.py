@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import branches as parameters
 from ccai.gitlab.rest.clients.responses import branches as responses
 
@@ -13,20 +14,18 @@ class BranchesApiGroup(RestApiGroup):
         Operations about branches
     """
 
-    def deleteapiv4projectsidrepositorybranchesbranch(self, params: Optional[parameters.BranchesDeleteapiv4projectsidrepositorybranchesbranchParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesDeleteapiv4projectsidrepositorybranchesbranchResponse:
+    def deleteapiv4projectsidrepositorybranchesbranch(self, params: parameters.BranchesDeleteapiv4projectsidrepositorybranchesbranchParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesDeleteapiv4projectsidrepositorybranchesbranchResponse:
         """
             Delete a branch
         """
-        if params is None:
-            params = parameters.BranchesDeleteapiv4projectsidrepositorybranchesbranchParams()
-        call_leaf = "/projects/{id}/repository/branches/{branch}"
+        call_leaf = "/api/v4/projects/{id}/repository/branches/{branch}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -40,20 +39,18 @@ class BranchesApiGroup(RestApiGroup):
         result = responses.BranchesDeleteapiv4projectsidrepositorybranchesbranchResponse(resp)
         return result
 
-    def deleteapiv4projectsidrepositorymergedbranches(self, params: Optional[parameters.BranchesDeleteapiv4projectsidrepositorymergedbranchesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesDeleteapiv4projectsidrepositorymergedbranchesResponse:
+    def deleteapiv4projectsidrepositorymergedbranches(self, params: parameters.BranchesDeleteapiv4projectsidrepositorymergedbranchesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesDeleteapiv4projectsidrepositorymergedbranchesResponse:
         """
             Delete all merged branches
         """
-        if params is None:
-            params = parameters.BranchesDeleteapiv4projectsidrepositorymergedbranchesParams()
-        call_leaf = "/projects/{id}/repository/merged_branches"
+        call_leaf = "/api/v4/projects/{id}/repository/merged_branches"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [202]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [202]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -67,20 +64,18 @@ class BranchesApiGroup(RestApiGroup):
         result = responses.BranchesDeleteapiv4projectsidrepositorymergedbranchesResponse(resp)
         return result
 
-    def getapiv4projectsidrepositorybranches(self, params: Optional[parameters.BranchesGetapiv4projectsidrepositorybranchesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesGetapiv4projectsidrepositorybranchesResponse:
+    def getapiv4projectsidrepositorybranches(self, params: parameters.BranchesGetapiv4projectsidrepositorybranchesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesGetapiv4projectsidrepositorybranchesResponse:
         """
             Get a project repository branches
         """
-        if params is None:
-            params = parameters.BranchesGetapiv4projectsidrepositorybranchesParams()
-        call_leaf = "/projects/{id}/repository/branches"
+        call_leaf = "/api/v4/projects/{id}/repository/branches"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -94,20 +89,18 @@ class BranchesApiGroup(RestApiGroup):
         result = responses.BranchesGetapiv4projectsidrepositorybranchesResponse(resp)
         return result
 
-    def getapiv4projectsidrepositorybranchesbranch(self, params: Optional[parameters.BranchesGetapiv4projectsidrepositorybranchesbranchParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesGetapiv4projectsidrepositorybranchesbranchResponse:
+    def getapiv4projectsidrepositorybranchesbranch(self, params: parameters.BranchesGetapiv4projectsidrepositorybranchesbranchParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesGetapiv4projectsidrepositorybranchesbranchResponse:
         """
             Get a single repository branch
         """
-        if params is None:
-            params = parameters.BranchesGetapiv4projectsidrepositorybranchesbranchParams()
-        call_leaf = "/projects/{id}/repository/branches/{branch}"
+        call_leaf = "/api/v4/projects/{id}/repository/branches/{branch}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -121,20 +114,18 @@ class BranchesApiGroup(RestApiGroup):
         result = responses.BranchesGetapiv4projectsidrepositorybranchesbranchResponse(resp)
         return result
 
-    def headapiv4projectsidrepositorybranchesbranch(self, params: Optional[parameters.BranchesHeadapiv4projectsidrepositorybranchesbranchParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesHeadapiv4projectsidrepositorybranchesbranchResponse:
+    def headapiv4projectsidrepositorybranchesbranch(self, params: parameters.BranchesHeadapiv4projectsidrepositorybranchesbranchParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesHeadapiv4projectsidrepositorybranchesbranchResponse:
         """
             Check if a branch exists
         """
-        if params is None:
-            params = parameters.BranchesHeadapiv4projectsidrepositorybranchesbranchParams()
-        call_leaf = "/projects/{id}/repository/branches/{branch}"
+        call_leaf = "/api/v4/projects/{id}/repository/branches/{branch}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="HEAD",
@@ -148,20 +139,18 @@ class BranchesApiGroup(RestApiGroup):
         result = responses.BranchesHeadapiv4projectsidrepositorybranchesbranchResponse(resp)
         return result
 
-    def postapiv4projectsidrepositorybranches(self, params: Optional[parameters.BranchesPostapiv4projectsidrepositorybranchesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesPostapiv4projectsidrepositorybranchesResponse:
+    def postapiv4projectsidrepositorybranches(self, params: parameters.BranchesPostapiv4projectsidrepositorybranchesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesPostapiv4projectsidrepositorybranchesResponse:
         """
             Create branch
         """
-        if params is None:
-            params = parameters.BranchesPostapiv4projectsidrepositorybranchesParams()
-        call_leaf = "/projects/{id}/repository/branches"
+        call_leaf = "/api/v4/projects/{id}/repository/branches"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [201]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [201]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -175,20 +164,18 @@ class BranchesApiGroup(RestApiGroup):
         result = responses.BranchesPostapiv4projectsidrepositorybranchesResponse(resp)
         return result
 
-    def putapiv4projectsidrepositorybranchesbranchprotect(self, params: Optional[parameters.BranchesPutapiv4projectsidrepositorybranchesbranchprotectParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesPutapiv4projectsidrepositorybranchesbranchprotectResponse:
+    def putapiv4projectsidrepositorybranchesbranchprotect(self, params: parameters.BranchesPutapiv4projectsidrepositorybranchesbranchprotectParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesPutapiv4projectsidrepositorybranchesbranchprotectResponse:
         """
             Protect a single branch
         """
-        if params is None:
-            params = parameters.BranchesPutapiv4projectsidrepositorybranchesbranchprotectParams()
-        call_leaf = "/projects/{id}/repository/branches/{branch}/protect"
+        call_leaf = "/api/v4/projects/{id}/repository/branches/{branch}/protect"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",
@@ -202,20 +189,18 @@ class BranchesApiGroup(RestApiGroup):
         result = responses.BranchesPutapiv4projectsidrepositorybranchesbranchprotectResponse(resp)
         return result
 
-    def putapiv4projectsidrepositorybranchesbranchunprotect(self, params: Optional[parameters.BranchesPutapiv4projectsidrepositorybranchesbranchunprotectParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesPutapiv4projectsidrepositorybranchesbranchunprotectResponse:
+    def putapiv4projectsidrepositorybranchesbranchunprotect(self, params: parameters.BranchesPutapiv4projectsidrepositorybranchesbranchunprotectParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BranchesPutapiv4projectsidrepositorybranchesbranchunprotectResponse:
         """
             Unprotect a single branch
         """
-        if params is None:
-            params = parameters.BranchesPutapiv4projectsidrepositorybranchesbranchunprotectParams()
-        call_leaf = "/projects/{id}/repository/branches/{branch}/unprotect"
+        call_leaf = "/api/v4/projects/{id}/repository/branches/{branch}/unprotect"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

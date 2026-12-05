@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import accessrequests as parameters
 from ccai.gitlab.rest.clients.responses import accessrequests as responses
 
@@ -13,20 +14,18 @@ class AccessRequestsApiGroup(RestApiGroup):
         Operations related to access requests
     """
 
-    def deleteapiv4groupsidaccessrequestsuserid(self, params: Optional[parameters.AccessRequestsDeleteapiv4groupsidaccessrequestsuseridParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsDeleteapiv4groupsidaccessrequestsuseridResponse:
+    def deleteapiv4groupsidaccessrequestsuserid(self, params: parameters.AccessRequestsDeleteapiv4groupsidaccessrequestsuseridParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsDeleteapiv4groupsidaccessrequestsuseridResponse:
         """
             Denies an access request for the given user.
         """
-        if params is None:
-            params = parameters.AccessRequestsDeleteapiv4groupsidaccessrequestsuseridParams()
-        call_leaf = "/groups/{id}/access_requests/{user_id}"
+        call_leaf = "/api/v4/groups/{id}/access_requests/{user_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -40,20 +39,18 @@ class AccessRequestsApiGroup(RestApiGroup):
         result = responses.AccessRequestsDeleteapiv4groupsidaccessrequestsuseridResponse(resp)
         return result
 
-    def deleteapiv4projectsidaccessrequestsuserid(self, params: Optional[parameters.AccessRequestsDeleteapiv4projectsidaccessrequestsuseridParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsDeleteapiv4projectsidaccessrequestsuseridResponse:
+    def deleteapiv4projectsidaccessrequestsuserid(self, params: parameters.AccessRequestsDeleteapiv4projectsidaccessrequestsuseridParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsDeleteapiv4projectsidaccessrequestsuseridResponse:
         """
             Denies an access request for the given user.
         """
-        if params is None:
-            params = parameters.AccessRequestsDeleteapiv4projectsidaccessrequestsuseridParams()
-        call_leaf = "/projects/{id}/access_requests/{user_id}"
+        call_leaf = "/api/v4/projects/{id}/access_requests/{user_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -67,20 +64,18 @@ class AccessRequestsApiGroup(RestApiGroup):
         result = responses.AccessRequestsDeleteapiv4projectsidaccessrequestsuseridResponse(resp)
         return result
 
-    def getapiv4groupsidaccessrequests(self, params: Optional[parameters.AccessRequestsGetapiv4groupsidaccessrequestsParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsGetapiv4groupsidaccessrequestsResponse:
+    def getapiv4groupsidaccessrequests(self, params: parameters.AccessRequestsGetapiv4groupsidaccessrequestsParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsGetapiv4groupsidaccessrequestsResponse:
         """
             Gets a list of access requests for a group.
         """
-        if params is None:
-            params = parameters.AccessRequestsGetapiv4groupsidaccessrequestsParams()
-        call_leaf = "/groups/{id}/access_requests"
+        call_leaf = "/api/v4/groups/{id}/access_requests"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -94,20 +89,18 @@ class AccessRequestsApiGroup(RestApiGroup):
         result = responses.AccessRequestsGetapiv4groupsidaccessrequestsResponse(resp)
         return result
 
-    def getapiv4projectsidaccessrequests(self, params: Optional[parameters.AccessRequestsGetapiv4projectsidaccessrequestsParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsGetapiv4projectsidaccessrequestsResponse:
+    def getapiv4projectsidaccessrequests(self, params: parameters.AccessRequestsGetapiv4projectsidaccessrequestsParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsGetapiv4projectsidaccessrequestsResponse:
         """
             Gets a list of access requests for a project.
         """
-        if params is None:
-            params = parameters.AccessRequestsGetapiv4projectsidaccessrequestsParams()
-        call_leaf = "/projects/{id}/access_requests"
+        call_leaf = "/api/v4/projects/{id}/access_requests"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -121,20 +114,18 @@ class AccessRequestsApiGroup(RestApiGroup):
         result = responses.AccessRequestsGetapiv4projectsidaccessrequestsResponse(resp)
         return result
 
-    def postapiv4groupsidaccessrequests(self, params: Optional[parameters.AccessRequestsPostapiv4groupsidaccessrequestsParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsPostapiv4groupsidaccessrequestsResponse:
+    def postapiv4groupsidaccessrequests(self, params: parameters.AccessRequestsPostapiv4groupsidaccessrequestsParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsPostapiv4groupsidaccessrequestsResponse:
         """
             Requests access for the authenticated user to a group.
         """
-        if params is None:
-            params = parameters.AccessRequestsPostapiv4groupsidaccessrequestsParams()
-        call_leaf = "/groups/{id}/access_requests"
+        call_leaf = "/api/v4/groups/{id}/access_requests"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -148,20 +139,18 @@ class AccessRequestsApiGroup(RestApiGroup):
         result = responses.AccessRequestsPostapiv4groupsidaccessrequestsResponse(resp)
         return result
 
-    def postapiv4projectsidaccessrequests(self, params: Optional[parameters.AccessRequestsPostapiv4projectsidaccessrequestsParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsPostapiv4projectsidaccessrequestsResponse:
+    def postapiv4projectsidaccessrequests(self, params: parameters.AccessRequestsPostapiv4projectsidaccessrequestsParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsPostapiv4projectsidaccessrequestsResponse:
         """
             Requests access for the authenticated user to a project.
         """
-        if params is None:
-            params = parameters.AccessRequestsPostapiv4projectsidaccessrequestsParams()
-        call_leaf = "/projects/{id}/access_requests"
+        call_leaf = "/api/v4/projects/{id}/access_requests"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -175,20 +164,18 @@ class AccessRequestsApiGroup(RestApiGroup):
         result = responses.AccessRequestsPostapiv4projectsidaccessrequestsResponse(resp)
         return result
 
-    def putapiv4groupsidaccessrequestsuseridapprove(self, params: Optional[parameters.AccessRequestsPutapiv4groupsidaccessrequestsuseridapproveParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsPutapiv4groupsidaccessrequestsuseridapproveResponse:
+    def putapiv4groupsidaccessrequestsuseridapprove(self, params: parameters.AccessRequestsPutapiv4groupsidaccessrequestsuseridapproveParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsPutapiv4groupsidaccessrequestsuseridapproveResponse:
         """
             Approves an access request for the given user.
         """
-        if params is None:
-            params = parameters.AccessRequestsPutapiv4groupsidaccessrequestsuseridapproveParams()
-        call_leaf = "/groups/{id}/access_requests/{user_id}/approve"
+        call_leaf = "/api/v4/groups/{id}/access_requests/{user_id}/approve"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",
@@ -202,20 +189,18 @@ class AccessRequestsApiGroup(RestApiGroup):
         result = responses.AccessRequestsPutapiv4groupsidaccessrequestsuseridapproveResponse(resp)
         return result
 
-    def putapiv4projectsidaccessrequestsuseridapprove(self, params: Optional[parameters.AccessRequestsPutapiv4projectsidaccessrequestsuseridapproveParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsPutapiv4projectsidaccessrequestsuseridapproveResponse:
+    def putapiv4projectsidaccessrequestsuseridapprove(self, params: parameters.AccessRequestsPutapiv4projectsidaccessrequestsuseridapproveParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.AccessRequestsPutapiv4projectsidaccessrequestsuseridapproveResponse:
         """
             Approves an access request for the given user.
         """
-        if params is None:
-            params = parameters.AccessRequestsPutapiv4projectsidaccessrequestsuseridapproveParams()
-        call_leaf = "/projects/{id}/access_requests/{user_id}/approve"
+        call_leaf = "/api/v4/projects/{id}/access_requests/{user_id}/approve"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

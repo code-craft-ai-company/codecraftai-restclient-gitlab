@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import clusters as parameters
 from ccai.gitlab.rest.clients.responses import clusters as responses
 
@@ -13,20 +14,18 @@ class ClustersApiGroup(RestApiGroup):
         Operations related to clusters
     """
 
-    def deleteapiv4adminclustersclusterid(self, params: Optional[parameters.ClustersDeleteapiv4adminclustersclusteridParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.ClustersDeleteapiv4adminclustersclusteridResponse:
+    def deleteapiv4adminclustersclusterid(self, params: parameters.ClustersDeleteapiv4adminclustersclusteridParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.ClustersDeleteapiv4adminclustersclusteridResponse:
         """
             Delete instance cluster
         """
-        if params is None:
-            params = parameters.ClustersDeleteapiv4adminclustersclusteridParams()
-        call_leaf = "/admin/clusters/{cluster_id}"
+        call_leaf = "/api/v4/admin/clusters/{cluster_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [204]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [204]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="DELETE",
@@ -46,14 +45,14 @@ class ClustersApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.ClustersGetapiv4adminclustersParams()
-        call_leaf = "/admin/clusters"
+        call_leaf = "/api/v4/admin/clusters"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -67,20 +66,18 @@ class ClustersApiGroup(RestApiGroup):
         result = responses.ClustersGetapiv4adminclustersResponse(resp)
         return result
 
-    def getapiv4adminclustersclusterid(self, params: Optional[parameters.ClustersGetapiv4adminclustersclusteridParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.ClustersGetapiv4adminclustersclusteridResponse:
+    def getapiv4adminclustersclusterid(self, params: parameters.ClustersGetapiv4adminclustersclusteridParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.ClustersGetapiv4adminclustersclusteridResponse:
         """
             Get a single instance cluster
         """
-        if params is None:
-            params = parameters.ClustersGetapiv4adminclustersclusteridParams()
-        call_leaf = "/admin/clusters/{cluster_id}"
+        call_leaf = "/api/v4/admin/clusters/{cluster_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -100,14 +97,14 @@ class ClustersApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.ClustersPostapiv4adminclustersaddParams()
-        call_leaf = "/admin/clusters/add"
+        call_leaf = "/api/v4/admin/clusters/add"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [201]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [201]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",
@@ -121,20 +118,18 @@ class ClustersApiGroup(RestApiGroup):
         result = responses.ClustersPostapiv4adminclustersaddResponse(resp)
         return result
 
-    def putapiv4adminclustersclusterid(self, params: Optional[parameters.ClustersPutapiv4adminclustersclusteridParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.ClustersPutapiv4adminclustersclusteridResponse:
+    def putapiv4adminclustersclusterid(self, params: parameters.ClustersPutapiv4adminclustersclusteridParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.ClustersPutapiv4adminclustersclusteridResponse:
         """
             Edit instance cluster
         """
-        if params is None:
-            params = parameters.ClustersPutapiv4adminclustersclusteridParams()
-        call_leaf = "/admin/clusters/{cluster_id}"
+        call_leaf = "/api/v4/admin/clusters/{cluster_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

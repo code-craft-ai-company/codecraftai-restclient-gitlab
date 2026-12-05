@@ -16,7 +16,7 @@ import ast
 import os
 
 
-TEST_FLOOR = 64
+TEST_FLOOR = 76
 """
     The number of tests the gate collected when this floor was set.  Raise it
     when tests are added; never lower it without a reason recorded in the

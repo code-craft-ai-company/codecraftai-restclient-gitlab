@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import argparse
 import ast
@@ -71,6 +72,7 @@ class RestClientGenerator:
         self._spec = self._load_spec(self._spec_path)
 
         self._components = self._spec.get("components", {})
+        self._base_path = self._server_base_path(self._spec)
         self._tag_catalog: Dict[str, str] = {}
         self._groups: Dict[str, List[OperationSpec]] = {}
 
@@ -116,6 +118,24 @@ class RestClientGenerator:
                     raise ImportError(errmsg)
                 return yaml.safe_load(sf)
             return json.load(sf)
+
+    def _server_base_path(self, spec: Dict[str, Any]) -> str:
+        """
+            The path of the first ``servers`` entry (for example ``/api/v4`` for
+            ``https://www.gitlab.com/api/v4``), which every operation path is relative to.
+
+            :param spec: The loaded OpenAPI specification.
+
+            :returns: The base path without a trailing ``/``, or ``""`` when the spec has no server path.
+        """
+        base_path = ""
+
+        servers = spec.get("servers", [])
+        if servers:
+            server_url = servers[0].get("url", "")
+            base_path = urlsplit(server_url).path.rstrip("/")
+
+        return base_path
 
     def _process_spec(self):
         spec = self._spec
@@ -277,6 +297,16 @@ class RestClientGenerator:
         return "str"
 
     def _expected_status_codes(self, responses: Dict[str, Any]) -> List[int]:
+        """
+            The 2xx status codes the specification lists for an operation.  They are written next to
+            the generated call for the reader only: a generated call accepts every 2xx status
+            (``SUCCESS_STATUS_CODES``), because the specification does not reliably name the success
+            status a live GitLab answers with.
+
+            :param responses: The ``responses`` entry of the operation.
+
+            :returns: The listed 2xx status codes, or ``[200]`` when the specification lists none.
+        """
         expected: List[int] = []
         
         for code_val in sorted(responses.keys()):
@@ -418,8 +448,9 @@ class RestClientGenerator:
         module_lines: List[str] = [AUTO_GENERATED_BANNER]
         module_lines.append("from typing import Optional")
         module_lines.append("")
-        module_lines.append("from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS")
-        module_lines.append("from ccai.gitlab.rest.restapigroup import RestApiGroup")
+        module_lines.append("from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS")
+        module_lines.append("")
+        module_lines.append("from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES")
         module_lines.append(f"from ccai.gitlab.rest.clients.parameters import {slug} as parameters")
         module_lines.append(f"from ccai.gitlab.rest.clients.responses import {slug} as responses")
         module_lines.append("")
@@ -435,25 +466,32 @@ class RestClientGenerator:
             method_name = self._safe_snake(op.method_name)
             params_class = f"{self._safe_pascal(group)}{self._safe_pascal(op.method_name)}Params"
             resp_class = f"{self._safe_pascal(group)}{self._safe_pascal(op.method_name)}Response"
+            # The params argument may only be left out when the parameter class can be built without arguments.
+            params_required = any([param.required for param in op.parameters])
             module_lines.append("")
-            module_lines.append(f"    def {method_name}(self, params: Optional[parameters.{params_class}] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.{resp_class}:")
+            if params_required:
+                module_lines.append(f"    def {method_name}(self, params: parameters.{params_class}, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.{resp_class}:")
+            else:
+                module_lines.append(f"    def {method_name}(self, params: Optional[parameters.{params_class}] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.{resp_class}:")
             module_lines.append("        \"\"\"")
             if op.summary:
                 module_lines.append(f"            {op.summary}")
             else:
                 module_lines.append(f"            {op.description}")
             module_lines.append("        \"\"\"")
-            module_lines.append(f"        if params is None:")
-            module_lines.append(f"            params = parameters.{params_class}()")
-            module_lines.append(f"        call_leaf = \"{op.path}\"")
+            if not params_required:
+                module_lines.append(f"        if params is None:")
+                module_lines.append(f"            params = parameters.{params_class}()")
+            module_lines.append(f"        call_leaf = \"{self._base_path}{op.path}\"")
             module_lines.append("        path_params = params.path_params()")
             module_lines.append("        if path_params:")
             module_lines.append("            call_leaf = self.client.format_path(call_leaf, path_params)")
             module_lines.append("        query_params = params.query_params()")
             module_lines.append("        header_params = params.header_params()")
             module_lines.append("        body_params = params.body_params()")
-            exp_status = self._expected_status_codes(op.responses)
-            module_lines.append(f"        exp_status = {exp_status}")
+            # Any 2xx status is a success; the codes the specification lists are kept as a comment.
+            spec_status = self._expected_status_codes(op.responses)
+            module_lines.append(f"        exp_status = SUCCESS_STATUS_CODES  # the specification lists {spec_status}")
             module_lines.append("        resp = self.client.perform_call(")
             module_lines.append("            leaf=call_leaf,")
             module_lines.append(f"            method=\"{op.http_method}\",")
@@ -476,11 +514,12 @@ class RestClientGenerator:
         client_filename = f"{self._client_class_name.lower()}.py"
         client_file = clients_root / client_filename
         imports: List[str] = [AUTO_GENERATED_BANNER]
-        imports.append("from typing import Optional")
+        imports.append("from typing import Dict, Optional, Union")
         imports.append("")
-        imports.append("from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS")
-        imports.append("from ccai.gitlab.rest.restclientbase import RestClientBase")
         imports.append("from ccai.credentials.basecredential import BaseCredential")
+        imports.append("from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS")
+        imports.append("")
+        imports.append("from ccai.gitlab.rest.restclientbase import RestClientBase")
 
         for group in sorted_groups:
             gclass = f"{self._safe_pascal(group)}ApiGroup"
@@ -493,10 +532,10 @@ class RestClientGenerator:
         lines.append("")
         lines.append(f"class {self._client_class_name}(RestClientBase):")
         lines.append('    """')
-        lines.append("        GitHub public REST API client generated from the OpenAPI specification.")
+        lines.append("        GitLab REST API client generated from the OpenAPI specification.")
         lines.append("    \"\"\"")
-        lines.append("    def __init__(self, host: str, credential: BaseCredential, port: Optional[int] = None, scheme: Optional[str] = \"https\", aspects: AspectsRest = DEFAULT_REST_ASPECTS):")
-        lines.append("        super().__init__(host, credential, port, scheme=scheme, aspects=aspects)")
+        lines.append("    def __init__(self, host: str, credential: BaseCredential, port: Optional[int] = None, scheme: Optional[str] = \"https\", aspects: AspectsRest = DEFAULT_REST_ASPECTS, *, headers: Optional[Dict[str, str]] = None, verify_certificate: Optional[Union[bool, str]] = None):")
+        lines.append("        super().__init__(host, credential, port, scheme=scheme, aspects=aspects, headers=headers, verify_certificate=verify_certificate)")
 
         for group in sorted_groups:
             gclass = f"{self._safe_pascal(group)}ApiGroup"

@@ -3,6 +3,8 @@
     over a :class:`FakeSession`.
 """
 
+import inspect
+
 from ccai.gitlab.rest.clients.parameters import branches as parameters
 
 from testbase.testshared.clientfactory import make_gitlab_client
@@ -41,7 +43,7 @@ def test_branches_get_encodes_slash_in_branch_name() -> None:
 
     assert_call_path(session.last_call, "GET", "/projects/{id}/repository/branches/{branch}",
                      id="42", branch="feature/login")
-    assert session.last_call.path == "/projects/42/repository/branches/feature%2Flogin"
+    assert session.last_call.path == "/api/v4/projects/42/repository/branches/feature%2Flogin"
     assert result.data["name"] == "feature/login"
 
     return
@@ -80,5 +82,34 @@ def test_branches_delete_accepts_no_content() -> None:
     assert_call_path(session.last_call, "DELETE", "/projects/{id}/repository/branches/{branch}",
                      id="42", branch="stale")
     assert result.ok is True
+
+    return
+
+
+def test_myt097_generated_call_targets_api_v4_base_path() -> None:
+    """
+        MYT-097: generated calls go to the spec's server path ``/api/v4``.
+    """
+    session = FakeSession([(200, [], None)])
+    client = make_gitlab_client(session)
+
+    params = parameters.BranchesGetapiv4projectsidrepositorybranchesParams(id="group/project")
+    client.branches.getapiv4projectsidrepositorybranches(params)
+
+    assert session.last_call.path == "/api/v4/projects/group%2Fproject/repository/branches", session.last_call.url
+
+    return
+
+
+def test_myt788_params_is_required_when_the_parameter_class_has_required_fields() -> None:
+    """
+        MYT-788: an operation whose parameter class has required fields takes
+        ``params`` without a default, so leaving it out fails at the call, not
+        inside the generated method.
+    """
+    client = make_gitlab_client(FakeSession([]))
+    signature = inspect.signature(client.branches.deleteapiv4projectsidrepositorybranchesbranch)
+
+    assert signature.parameters["params"].default is inspect.Parameter.empty, signature
 
     return

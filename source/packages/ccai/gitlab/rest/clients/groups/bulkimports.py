@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import bulkimports as parameters
 from ccai.gitlab.rest.clients.responses import bulkimports as responses
 
@@ -19,14 +20,14 @@ class BulkImportsApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.BulkImportsGetapiv4bulkimportsParams()
-        call_leaf = "/bulk_imports"
+        call_leaf = "/api/v4/bulk_imports"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -46,14 +47,14 @@ class BulkImportsApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.BulkImportsGetapiv4bulkimportsentitiesParams()
-        call_leaf = "/bulk_imports/entities"
+        call_leaf = "/api/v4/bulk_imports/entities"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -67,20 +68,18 @@ class BulkImportsApiGroup(RestApiGroup):
         result = responses.BulkImportsGetapiv4bulkimportsentitiesResponse(resp)
         return result
 
-    def getapiv4bulkimportsimportid(self, params: Optional[parameters.BulkImportsGetapiv4bulkimportsimportidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BulkImportsGetapiv4bulkimportsimportidResponse:
+    def getapiv4bulkimportsimportid(self, params: parameters.BulkImportsGetapiv4bulkimportsimportidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BulkImportsGetapiv4bulkimportsimportidResponse:
         """
             Get GitLab Migration details
         """
-        if params is None:
-            params = parameters.BulkImportsGetapiv4bulkimportsimportidParams()
-        call_leaf = "/bulk_imports/{import_id}"
+        call_leaf = "/api/v4/bulk_imports/{import_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -94,20 +93,18 @@ class BulkImportsApiGroup(RestApiGroup):
         result = responses.BulkImportsGetapiv4bulkimportsimportidResponse(resp)
         return result
 
-    def getapiv4bulkimportsimportidentities(self, params: Optional[parameters.BulkImportsGetapiv4bulkimportsimportidentitiesParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BulkImportsGetapiv4bulkimportsimportidentitiesResponse:
+    def getapiv4bulkimportsimportidentities(self, params: parameters.BulkImportsGetapiv4bulkimportsimportidentitiesParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BulkImportsGetapiv4bulkimportsimportidentitiesResponse:
         """
             List GitLab Migration entities
         """
-        if params is None:
-            params = parameters.BulkImportsGetapiv4bulkimportsimportidentitiesParams()
-        call_leaf = "/bulk_imports/{import_id}/entities"
+        call_leaf = "/api/v4/bulk_imports/{import_id}/entities"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -121,20 +118,18 @@ class BulkImportsApiGroup(RestApiGroup):
         result = responses.BulkImportsGetapiv4bulkimportsimportidentitiesResponse(resp)
         return result
 
-    def getapiv4bulkimportsimportidentitiesentityid(self, params: Optional[parameters.BulkImportsGetapiv4bulkimportsimportidentitiesentityidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BulkImportsGetapiv4bulkimportsimportidentitiesentityidResponse:
+    def getapiv4bulkimportsimportidentitiesentityid(self, params: parameters.BulkImportsGetapiv4bulkimportsimportidentitiesentityidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BulkImportsGetapiv4bulkimportsimportidentitiesentityidResponse:
         """
             Get GitLab Migration entity details
         """
-        if params is None:
-            params = parameters.BulkImportsGetapiv4bulkimportsimportidentitiesentityidParams()
-        call_leaf = "/bulk_imports/{import_id}/entities/{entity_id}"
+        call_leaf = "/api/v4/bulk_imports/{import_id}/entities/{entity_id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -154,14 +149,14 @@ class BulkImportsApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.BulkImportsPostapiv4bulkimportsParams()
-        call_leaf = "/bulk_imports"
+        call_leaf = "/api/v4/bulk_imports"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="POST",

@@ -47,7 +47,7 @@ def test_broadcast_messages_get_hits_get_broadcast_messages_id() -> None:
 def test_broadcast_messages_create_posts_body_and_accepts_created() -> None:
     """
         ``postapiv4broadcastmessages(body)`` hits ``POST /broadcast_messages``
-        with the body as form fields and accepts a 201.
+        with the body as JSON and accepts a 201.
     """
     body = {"message": "Deploy window", "color": "#ff0000"}
     session = FakeSession([(201, {"id": 13, "message": "Deploy window"}, None)])
@@ -57,7 +57,7 @@ def test_broadcast_messages_create_posts_body_and_accepts_created() -> None:
     result = client.broadcast_messages.postapiv4broadcastmessages(params)
 
     assert_call_path(session.last_call, "POST", "/broadcast_messages")
-    assert session.last_call.form == body
+    assert session.last_call.json == body
     assert result.status_code == 201
 
     return

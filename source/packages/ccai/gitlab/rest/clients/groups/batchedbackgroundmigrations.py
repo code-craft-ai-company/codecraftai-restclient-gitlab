@@ -2,8 +2,9 @@
 
 from typing import Optional
 
-from ccai.gitlab.rest.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
-from ccai.gitlab.rest.restapigroup import RestApiGroup
+from ccai.restclient.base.aspectsrest import AspectsRest, DEFAULT_REST_ASPECTS
+
+from ccai.gitlab.rest.restapigroup import RestApiGroup, SUCCESS_STATUS_CODES
 from ccai.gitlab.rest.clients.parameters import batchedbackgroundmigrations as parameters
 from ccai.gitlab.rest.clients.responses import batchedbackgroundmigrations as responses
 
@@ -19,14 +20,14 @@ class BatchedBackgroundMigrationsApiGroup(RestApiGroup):
         """
         if params is None:
             params = parameters.BatchedBackgroundMigrationsGetapiv4adminbatchedbackgroundmigrationsParams()
-        call_leaf = "/admin/batched_background_migrations"
+        call_leaf = "/api/v4/admin/batched_background_migrations"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -40,20 +41,18 @@ class BatchedBackgroundMigrationsApiGroup(RestApiGroup):
         result = responses.BatchedBackgroundMigrationsGetapiv4adminbatchedbackgroundmigrationsResponse(resp)
         return result
 
-    def getapiv4adminbatchedbackgroundmigrationsid(self, params: Optional[parameters.BatchedBackgroundMigrationsGetapiv4adminbatchedbackgroundmigrationsidParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BatchedBackgroundMigrationsGetapiv4adminbatchedbackgroundmigrationsidResponse:
+    def getapiv4adminbatchedbackgroundmigrationsid(self, params: parameters.BatchedBackgroundMigrationsGetapiv4adminbatchedbackgroundmigrationsidParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BatchedBackgroundMigrationsGetapiv4adminbatchedbackgroundmigrationsidResponse:
         """
             Retrieve a batched background migration
         """
-        if params is None:
-            params = parameters.BatchedBackgroundMigrationsGetapiv4adminbatchedbackgroundmigrationsidParams()
-        call_leaf = "/admin/batched_background_migrations/{id}"
+        call_leaf = "/api/v4/admin/batched_background_migrations/{id}"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="GET",
@@ -67,20 +66,18 @@ class BatchedBackgroundMigrationsApiGroup(RestApiGroup):
         result = responses.BatchedBackgroundMigrationsGetapiv4adminbatchedbackgroundmigrationsidResponse(resp)
         return result
 
-    def putapiv4adminbatchedbackgroundmigrationsidpause(self, params: Optional[parameters.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidpauseParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidpauseResponse:
+    def putapiv4adminbatchedbackgroundmigrationsidpause(self, params: parameters.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidpauseParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidpauseResponse:
         """
             Pause a batched background migration
         """
-        if params is None:
-            params = parameters.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidpauseParams()
-        call_leaf = "/admin/batched_background_migrations/{id}/pause"
+        call_leaf = "/api/v4/admin/batched_background_migrations/{id}/pause"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",
@@ -94,20 +91,18 @@ class BatchedBackgroundMigrationsApiGroup(RestApiGroup):
         result = responses.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidpauseResponse(resp)
         return result
 
-    def putapiv4adminbatchedbackgroundmigrationsidresume(self, params: Optional[parameters.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidresumeParams] = None, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidresumeResponse:
+    def putapiv4adminbatchedbackgroundmigrationsidresume(self, params: parameters.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidresumeParams, *, aspects: Optional[AspectsRest] = DEFAULT_REST_ASPECTS) -> responses.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidresumeResponse:
         """
             Resume a batched background migration
         """
-        if params is None:
-            params = parameters.BatchedBackgroundMigrationsPutapiv4adminbatchedbackgroundmigrationsidresumeParams()
-        call_leaf = "/admin/batched_background_migrations/{id}/resume"
+        call_leaf = "/api/v4/admin/batched_background_migrations/{id}/resume"
         path_params = params.path_params()
         if path_params:
             call_leaf = self.client.format_path(call_leaf, path_params)
         query_params = params.query_params()
         header_params = params.header_params()
         body_params = params.body_params()
-        exp_status = [200]
+        exp_status = SUCCESS_STATUS_CODES  # the specification lists [200]
         resp = self.client.perform_call(
             leaf=call_leaf,
             method="PUT",

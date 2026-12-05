@@ -3,6 +3,14 @@
     ``perform_call`` under each action pattern, session acquisition,
     authentication and path formatting.  Every call goes to a
     :class:`FakeSession`; nothing touches the network.
+
+    The GitLab client base subclasses the shared
+    :class:`ccai.restclient.base.restclientbase.RestClientBase`, so the
+    ``Basic`` login request is made through the shared module's ``Session``
+    and is patched there.  Under the shared base the caller's aspects decide
+    which send failures are connection failures (D31): the tests that script a
+    bare ``requests`` ``ConnectionError`` as their stand-in connection failure
+    list it in ``allowed_connection_exceptions``.
 """
 
 from typing import List
@@ -16,18 +24,24 @@ from unittest.mock import patch
 
 from requests.exceptions import ConnectionError as RequestsConnectionError
 
+from ccai.credentials.apitokencredential import ApiTokenCredential
+from ccai.credentials.personalapitokencredential import PersonalApiTokenCredential
+
 from ccai.errors.exceptions import HttpForbiddenError, HttpNotFoundError, HttpInternalServerError
 
 from ccai.testbase.properties import run_property
 from ccai.testbase.properties import strategies as st
 
 import ccai.gitlab.rest.restclientbase as restclientbase_module
+import ccai.restclient.base.restclientbase as shared_restclientbase_module
 
 from ccai.gitlab.rest.aspectsrest import ActionPattern, AspectsRest
 from ccai.gitlab.rest.restclientbase import RestClientBase
+from ccai.gitlab.rest.clients.gitlabrestclient import GitLabRestClient
+from ccai.gitlab.rest.clients.parameters import branches as branch_parameters
 
-from testbase.testshared.clientfactory import make_gitlab_client, TEST_HOST, TEST_PASSWORD, TEST_USERNAME
-from testbase.testshared.fakesession import FakeSession
+from testbase.testshared.clientfactory import make_gitlab_client, make_test_credential, TEST_HOST, TEST_PASSWORD, TEST_USERNAME
+from testbase.testshared.fakesession import FakeSession, RecordingSession
 
 
 class _RecordingHandler(logging.Handler):
@@ -85,7 +99,8 @@ def test_perform_call_single_call_returns_response_for_expected_status() -> None
 def test_perform_call_single_call_sends_method_url_params_headers_and_body() -> None:
     """
         The call is prepared with the method, host URL plus leaf, query
-        parameters, headers and form body handed to ``perform_call``.
+        parameters, headers and JSON body handed to ``perform_call``, and the
+        server certificate is verified by default.
     """
     session = FakeSession([(201, {"id": 1}, None)])
     client = make_gitlab_client(session, port=8443)
@@ -100,8 +115,8 @@ def test_perform_call_single_call_sends_method_url_params_headers_and_body() -> 
     assert call.url.startswith(f"https://{TEST_HOST}:8443/projects/7/badges?")
     assert call.params == {"page": "2"}
     assert call.headers["PRIVATE-TOKEN"] == "abc"
-    assert call.form == {"link_url": "https://ci.example/%{project_path}", "image_url": "https://ci.example/badge.svg"}
-    assert call.verify is False
+    assert call.json == {"link_url": "https://ci.example/%{project_path}", "image_url": "https://ci.example/badge.svg"}
+    assert call.verify is True
 
     return
 
@@ -285,7 +300,8 @@ def test_perform_call_single_connected_call_retries_connection_until_connected()
     """
     session = FakeSession([RequestsConnectionError("refused"), (200, {"ok": True}, None)])
     client = make_gitlab_client(session)
-    aspects = _fast_aspects(ActionPattern.SINGLE_CONNECTED_CALL, completion_timeout=30)
+    aspects = _fast_aspects(ActionPattern.SINGLE_CONNECTED_CALL, completion_timeout=30,
+                             allowed_connection_exceptions=(RequestsConnectionError,))
 
     resp = client.perform_call(leaf="/version", method="GET", params=None, body=None,
                                exp_status=200, aspects=aspects)
@@ -303,7 +319,7 @@ def test_perform_call_single_connected_call_times_out_when_never_connected() -> 
     """
     session = FakeSession([RequestsConnectionError("refused")])
     client = make_gitlab_client(session)
-    aspects = _fast_aspects(ActionPattern.SINGLE_CONNECTED_CALL)
+    aspects = _fast_aspects(ActionPattern.SINGLE_CONNECTED_CALL, allowed_connection_exceptions=(RequestsConnectionError,))
 
     raised = None
     try:
@@ -353,7 +369,8 @@ def test_perform_call_until_success_retries_after_connection_error() -> None:
     """
     session = FakeSession([RequestsConnectionError("reset"), (200, {"state": "ready"}, None)])
     client = make_gitlab_client(session)
-    aspects = _fast_aspects(ActionPattern.DO_UNTIL_SUCCESS, completion_timeout=30)
+    aspects = _fast_aspects(ActionPattern.DO_UNTIL_SUCCESS, completion_timeout=30,
+                             allowed_connection_exceptions=(RequestsConnectionError,))
 
     resp = client.perform_call(leaf="/projects/1/jobs/5", method="GET", params=None, body=None,
                                exp_status=200, aspects=aspects)
@@ -411,7 +428,7 @@ def test_perform_call_until_success_times_out() -> None:
     """
     session = FakeSession([RequestsConnectionError("reset")])
     client = make_gitlab_client(session)
-    aspects = _fast_aspects(ActionPattern.DO_UNTIL_SUCCESS)
+    aspects = _fast_aspects(ActionPattern.DO_UNTIL_SUCCESS, allowed_connection_exceptions=(RequestsConnectionError,))
 
     raised = None
     try:
@@ -459,7 +476,8 @@ def test_perform_call_while_success_returns_last_response_before_connection_fail
     """
     session = FakeSession([(200, {"n": 1}, None), (200, {"n": 2}, None), RequestsConnectionError("gone")])
     client = make_gitlab_client(session)
-    aspects = _fast_aspects(ActionPattern.DO_WHILE_SUCCESS, completion_timeout=30)
+    aspects = _fast_aspects(ActionPattern.DO_WHILE_SUCCESS, completion_timeout=30,
+                             allowed_connection_exceptions=(RequestsConnectionError,))
 
     resp = client.perform_call(leaf="/version", method="GET", params=None, body=None,
                                exp_status=200, aspects=aspects)
@@ -542,7 +560,8 @@ def test_perform_call_until_connection_failure_returns_last_response() -> None:
     """
     session = FakeSession([(200, {"n": 1}, None), (200, {"n": 2}, None), RequestsConnectionError("gone")])
     client = make_gitlab_client(session)
-    aspects = _fast_aspects(ActionPattern.DO_UNTIL_CONNECTION_FAILURE, completion_timeout=30)
+    aspects = _fast_aspects(ActionPattern.DO_UNTIL_CONNECTION_FAILURE, completion_timeout=30,
+                             allowed_connection_exceptions=(RequestsConnectionError,))
 
     resp = client.perform_call(leaf="/version", method="GET", params=None, body=None,
                                exp_status=200, aspects=aspects)
@@ -621,19 +640,20 @@ def test_get_session_authenticates_once_and_reuses_session() -> None:
 def test_authenticate_posts_basic_credentials_and_stores_session() -> None:
     """
         ``authenticate`` posts a Basic authorization header built from the
-        credential to the auth URL over a fresh session and keeps that session.
+        credential to the auth URL over a fresh, certificate-verifying session
+        and keeps that session.
     """
     auth_session = FakeSession([(200, {"token": "x"}, None)])
     client = make_gitlab_client(None)
 
-    with patch.object(restclientbase_module, "Session", return_value=auth_session):
+    with patch.object(shared_restclientbase_module, "Session", return_value=auth_session):
         client.authenticate()
 
     expected_auth = b64encode(f"{TEST_USERNAME}:{TEST_PASSWORD}".encode("utf-8")).decode("utf-8")
     call = auth_session.last_call
 
     assert client._session is auth_session
-    assert auth_session.verify is False
+    assert auth_session.verify is True
     assert call.method == "POST"
     assert call.url == f"https://{TEST_HOST}/"
     assert call.headers["Authorization"] == f"Basic {expected_auth}"
@@ -651,7 +671,7 @@ def test_authenticate_rejects_non_ok_status_with_forbidden_error() -> None:
     client = make_gitlab_client(None)
 
     raised = None
-    with patch.object(restclientbase_module, "Session", return_value=auth_session):
+    with patch.object(shared_restclientbase_module, "Session", return_value=auth_session):
         try:
             client.authenticate()
         except HttpForbiddenError as err:
@@ -721,5 +741,89 @@ def test_format_path_property_round_trips_and_isolates_segments() -> None:
     )
 
     assert examples == 200
+
+    return
+
+
+def test_perform_call_sends_a_raw_string_body_unchanged() -> None:
+    """
+        A ``str`` body is a raw payload: it is sent as given, not re-encoded as
+        a JSON string, as the GitLab client always sent it.
+    """
+    session = FakeSession([(201, {"id": 1}, None)])
+    client = make_gitlab_client(session)
+
+    client.perform_call(leaf="/projects/7/badges", method="POST", params=None, body='{"name": "ci"}',
+                        exp_status=201, aspects=None)
+
+    assert session.last_call.body == '{"name": "ci"}'
+
+    return
+
+
+# ---------------------------------------------------------------------------
+# Regressions: Mythos 2026-12 findings
+# ---------------------------------------------------------------------------
+
+def test_myt097_session_level_headers_reach_the_request() -> None:
+    """
+        MYT-097: requests are prepared on the session, so headers set on the
+        session (for example the GitLab token) are sent with every call.
+    """
+    session = RecordingSession([(200, [])])
+    session.headers["PRIVATE-TOKEN"] = "glpat-test"
+    client = make_gitlab_client(None)
+    client._session = session
+
+    params = branch_parameters.BranchesGetapiv4projectsidrepositorybranchesParams(id="42")
+    client.branches.getapiv4projectsidrepositorybranches(params)
+
+    assert session.sent[-1]["headers"].get("PRIVATE-TOKEN") == "glpat-test", session.sent[-1]
+
+    return
+
+
+def test_myt097_token_credential_is_sent_without_a_login_round_trip() -> None:
+    """
+        MYT-097: an :class:`ApiTokenCredential` or :class:`PersonalApiTokenCredential`
+        is sent in the ``PRIVATE-TOKEN`` header of the call itself; no login
+        request is made first.
+    """
+    credentials = [
+        ApiTokenCredential(identifier="gitlab-token", categories=["api-token"], token="glpat-test"),
+        PersonalApiTokenCredential(identifier="gitlab-pat", categories=["personal-api-token"], username=TEST_USERNAME,
+                                   token="glpat-test"),
+    ]
+
+    for credential in credentials:
+        auth_session = RecordingSession([(200, [])])
+        client = GitLabRestClient(TEST_HOST, credential)
+
+        with patch.object(restclientbase_module, "Session", return_value=auth_session):
+            params = branch_parameters.BranchesGetapiv4projectsidrepositorybranchesParams(id="42")
+            client.branches.getapiv4projectsidrepositorybranches(params)
+
+        methods = [entry["method"] for entry in auth_session.sent]
+        assert methods == ["GET"], auth_session.sent
+        assert auth_session.sent[-1]["headers"].get("PRIVATE-TOKEN") == "glpat-test", auth_session.sent[-1]
+        assert auth_session.sent[-1]["verify"] is True
+
+    return
+
+
+def test_myt789_authentication_request_is_bounded_by_aspects_timeouts() -> None:
+    """
+        MYT-789: the ``Basic`` login request carries the aspects' connection
+        and inactivity timeouts, so a silent server cannot hang ``authenticate``.
+    """
+    auth_session = RecordingSession([(200, {})])
+    aspects = AspectsRest(connection_timeout=3, inactivity_timeout=7)
+    client = GitLabRestClient(TEST_HOST, make_test_credential(), aspects=aspects)
+
+    with patch.object(shared_restclientbase_module, "Session", return_value=auth_session):
+        client.authenticate()
+
+    assert len(auth_session.sent) == 1
+    assert auth_session.sent[0]["timeout"] == (3, 7), auth_session.sent[0]
 
     return
